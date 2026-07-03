@@ -1,78 +1,56 @@
 "use client";
-import Image from "@/components/Img";
 import { COURSES } from "@/lib/data";
 
 export default function CoursesScreen() {
   return (
-    <div
-      className="animate-fade-up"
-      style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 28px 88px" }}
-    >
-      {/* Header row */}
-      <div
-        className="rg-crs-hd"
-        style={{
-          gap: 48,
-          alignItems: "center",
-          marginBottom: 44,
-        }}
-      >
-        <div style={{ maxWidth: "42em" }}>
-          <div
-            style={{
-              fontSize: 14,
-              fontWeight: 700,
-              letterSpacing: ".08em",
-              textTransform: "uppercase",
-              color: "#717FDA",
-              marginBottom: 12,
-            }}
-          >
-            Courses
-          </div>
-          <h1
-            className="font-display"
-            style={{
-              fontSize: "clamp(34px,4.5vw,52px)",
-              margin: "0 0 18px",
-              letterSpacing: "-0.025em",
-              fontWeight: 800,
-              lineHeight: 1.08,
-            }}
-          >
-            Skills you can start using{" "}
-            <span style={{ color: "#717FDA" }}>right away</span>
-          </h1>
-          <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
-            Our courses are short, modular and built from real Nepali examples.
-            They draw on a decade of training rooms in Kathmandu, Pokhara,
-            Butwal, Tulsipur, Dang, Birgunj, Janakpurdham, Simta, Lekbeshi,
-            Lumbini, Bardiya, Lalitpur and Dhangadhi. Each course is free,
-            openly licensed and can be self-taught or facilitated.
-          </p>
-        </div>
-        <div
-          className="mobile-hidden"
-          style={{
-            width: 180,
-            height: 180,
-            position: "relative",
-            flexShrink: 0,
-          }}
-        >
-          <Image
-            src="/uploads/board.png"
-            alt="Learning illustration"
-            fill
-            style={{ objectFit: "contain" }}
-          />
-        </div>
-      </div>
+    <div className="animate-fade-up">
 
-      {/* Course grid */}
-      <div
-        className="rg-3" style={{ gap: 22 }}
-      >
+      {/* ── Header — white ───────────────────────────────────────── */}
+      <section style={{ background: "#fff", padding: "68px 0 64px" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
+          <div style={{ maxWidth: "52em" }}>
+            <div
+              style={{
+                fontSize: 14,
+                fontWeight: 700,
+                letterSpacing: ".08em",
+                textTransform: "uppercase",
+                color: "#717FDA",
+                marginBottom: 12,
+              }}
+            >
+              Courses
+            </div>
+            <h1
+              className="font-display"
+              style={{
+                fontSize: "clamp(34px,4.5vw,52px)",
+                margin: "0 0 18px",
+                letterSpacing: "-0.025em",
+                fontWeight: 800,
+                lineHeight: 1.08,
+              }}
+            >
+              Skills you can start using{" "}
+              <span style={{ color: "#717FDA" }}>right away</span>
+            </h1>
+            <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
+              Our courses are short, modular and built from real Nepali examples.
+              They draw on a decade of training rooms in Kathmandu, Pokhara,
+              Butwal, Tulsipur, Dang, Birgunj, Janakpurdham, Simta, Lekbeshi,
+              Lumbini, Bardiya, Lalitpur and Dhangadhi. Each course is free,
+              openly licensed and can be self-taught or facilitated.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Course grid — gray ───────────────────────────────────── */}
+      <section style={{ padding: "56px 0 96px" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
+        <div
+          className="rg-3" style={{ gap: 22 }}
+        >
         {COURSES.map((c) => (
           <div
             key={c.title}
@@ -155,7 +133,9 @@ export default function CoursesScreen() {
             </div>
           </div>
         ))}
-      </div>
+        </div>
+        </div>
+      </section>
 
     </div>
   );

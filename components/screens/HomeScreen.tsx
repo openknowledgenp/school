@@ -17,13 +17,13 @@ export default function HomeScreen() {
   return (
     <div className="animate-fade-up">
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section style={{ position: "relative", overflow: "hidden" }}>
+      <section style={{ background: "#fff", position: "relative", overflow: "hidden" }}>
         <div
           className="rg-hero"
           style={{
             maxWidth: 1180,
             margin: "0 auto",
-            padding: "68px 28px 84px",
+            padding: "104px 28px 120px",
             gap: 56,
             alignItems: "center",
           }}
@@ -246,16 +246,18 @@ export default function HomeScreen() {
                 <div style={{ padding: 30 }}>
                   <div
                     style={{
-                      width: 72,
-                      height: 72,
-                      borderRadius: 18,
+                      width: 76,
+                      height: 76,
+                      borderRadius: "50%",
                       background: card.iconBg,
-                      marginBottom: 20,
+                      border: `1.5px solid ${card.accent}40`,
+                      boxShadow: `0 0 0 5px ${card.accent}15, 0 6px 20px ${card.accent}28`,
+                      marginBottom: 22,
                       overflow: "hidden",
                       position: "relative",
                     }}
                   >
-                    <Image src={card.icon} alt="" fill style={{ objectFit: "contain", padding: 10 }} />
+                    <Image src={card.icon} alt="" fill style={{ objectFit: "contain", padding: 13 }} />
                   </div>
                   <h3
                     className="font-display"
@@ -408,50 +410,55 @@ export default function HomeScreen() {
               How we work
             </h2>
           </div>
-          <div className="rg-3" style={{ gap: 22 }}>
+          <div className="rg-3" style={{ gap: 24 }}>
             {[
               {
                 color: "#00CFA3",
-                bg: "rgba(0,207,163,.1)",
+                bg: "rgba(0,207,163,.12)",
                 icon: "/uploads/mission.png",
                 title: "Open by default",
                 desc: "Every course, slide deck, toolkit and dataset we publish is freely licensed, so any teacher, journalist or community leader can pick it up and run their own session.",
               },
               {
                 color: "#38D8FC",
-                bg: "rgba(56,216,252,.1)",
+                bg: "rgba(56,216,252,.12)",
                 icon: "/uploads/impact.png",
                 title: "Practical and local",
                 desc: "We teach with real Nepali datasets, real Nepali stories and real Nepali examples. Materials are increasingly bilingual in Nepali and English.",
               },
               {
                 color: "#717FDA",
-                bg: "rgba(113,127,218,.1)",
+                bg: "rgba(113,127,218,.12)",
                 icon: "/uploads/connect-community.png",
                 title: "Inclusive community",
                 desc: "We focus on people often left out of data and tech conversations — women, youth outside the Valley, persons with disabilities and underserved local governments.",
               },
             ].map((v) => (
-              <div key={v.title} style={{ ...CARD, borderRadius: 20, padding: 28 }}>
-                <div
-                  style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 16,
-                    background: v.bg,
-                    marginBottom: 18,
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
-                >
-                  <Image src={v.icon} alt="" fill style={{ objectFit: "contain", padding: 9 }} />
+              <div key={v.title} style={{ ...CARD, borderRadius: 22, overflow: "hidden" }}>
+                <div style={{ height: 5, background: v.color }} />
+                <div style={{ padding: 30 }}>
+                  <div
+                    style={{
+                      width: 76,
+                      height: 76,
+                      borderRadius: "50%",
+                      background: v.bg,
+                      border: `1.5px solid ${v.color}40`,
+                      boxShadow: `0 0 0 5px ${v.color}15, 0 6px 20px ${v.color}28`,
+                      marginBottom: 22,
+                      position: "relative",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <Image src={v.icon} alt="" fill style={{ objectFit: "contain", padding: 13 }} />
+                  </div>
+                  <h3 className="font-display" style={{ margin: "0 0 10px", fontSize: 22, letterSpacing: "-0.015em", fontWeight: 700 }}>
+                    {v.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 15, color: "#5A636B", lineHeight: 1.65 }}>
+                    {v.desc}
+                  </p>
                 </div>
-                <h4 className="font-display" style={{ margin: "0 0 10px", fontSize: 19, fontWeight: 700 }}>
-                  {v.title}
-                </h4>
-                <p style={{ margin: 0, fontSize: 15, color: "#5A636B", lineHeight: 1.65 }}>
-                  {v.desc}
-                </p>
               </div>
             ))}
           </div>

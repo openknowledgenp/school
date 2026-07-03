@@ -3,12 +3,12 @@ import Image from "@/components/Img";
 import { useState } from "react";
 
 export default function AboutScreen() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", org: "", email: "", type: "", message: "" });
 
   const handleSubmit = () => {
-    const subject = encodeURIComponent("Enquiry from OKN School website");
+    const subject = encodeURIComponent("Contact via OKN School website");
     const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+      `Name: ${form.name}\nOrganisation: ${form.org}\nEmail: ${form.email}\nType of enquiry: ${form.type}\n\nMessage:\n${form.message}`
     );
     window.open(`mailto:info@oknp.org?subject=${subject}&body=${body}`);
   };
@@ -168,16 +168,18 @@ export default function AboutScreen() {
               >
                 <div
                   style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 14,
+                    width: 68,
+                    height: 68,
+                    borderRadius: "50%",
                     background: item.bg,
-                    marginBottom: 16,
+                    border: `1.5px solid ${item.color}40`,
+                    boxShadow: `0 0 0 5px ${item.color}15, 0 6px 20px ${item.color}28`,
+                    marginBottom: 18,
                     position: "relative",
                     overflow: "hidden",
                   }}
                 >
-                  <Image src={item.icon} alt="" fill style={{ objectFit: "contain", padding: 8 }} />
+                  <Image src={item.icon} alt="" fill style={{ objectFit: "contain", padding: 11 }} />
                 </div>
                 <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: 18 }}>
                   {item.title}
@@ -252,16 +254,18 @@ export default function AboutScreen() {
               >
                 <div
                   style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 14,
+                    width: 68,
+                    height: 68,
+                    borderRadius: "50%",
                     background: v.bg,
-                    marginBottom: 16,
+                    border: `1.5px solid ${v.color}40`,
+                    boxShadow: `0 0 0 5px ${v.color}15, 0 6px 20px ${v.color}28`,
+                    marginBottom: 18,
                     position: "relative",
                     overflow: "hidden",
                   }}
                 >
-                  <Image src={v.icon} alt="" fill style={{ objectFit: "contain", padding: 8 }} />
+                  <Image src={v.icon} alt="" fill style={{ objectFit: "contain", padding: 11 }} />
                 </div>
                 <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: 18 }}>
                   {v.title}
@@ -275,44 +279,73 @@ export default function AboutScreen() {
         </div>
       </section>
 
-      {/* ── Part of a global network — white ─────────────────────── */}
-      <section style={{ background: "#fff", padding: "80px 0" }}>
+      {/* ── Part of a global network — teal tint ─────────────────── */}
+      <section style={{ background: "rgba(56,216,252,0.05)", padding: "80px 0" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
-            style={{
-              borderTop: "2px solid #38D8FC",
-              paddingTop: 40,
-              maxWidth: "68em",
-            }}
+            className="rg-2"
+            style={{ gap: 64, alignItems: "flex-start" }}
           >
-            <div
-              style={{
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: ".1em",
-                textTransform: "uppercase",
-                color: "#38D8FC",
-                marginBottom: 16,
-              }}
-            >
-              Part of a global network
+            {/* Left: heading + network pills */}
+            <div>
+              <div
+                style={{
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: ".1em",
+                  textTransform: "uppercase",
+                  color: "#38D8FC",
+                  marginBottom: 16,
+                }}
+              >
+                Part of a global network
+              </div>
+              <h2
+                className="font-display"
+                style={{
+                  fontSize: "clamp(26px,3.2vw,38px)",
+                  margin: "0 0 28px",
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1.12,
+                }}
+              >
+                Connected to the world,{" "}
+                <span style={{ color: "#38D8FC" }}>rooted in Nepal</span>
+              </h2>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                {[
+                  { label: "Open Knowledge Foundation", color: "#38D8FC" },
+                  { label: "School of Data", color: "#717FDA" },
+                  { label: "Open Data Day", color: "#00CFA3" },
+                  { label: "Open Data Handbook", color: "#00CFA3" },
+                  { label: "Open Data Editor", color: "#38D8FC" },
+                ].map((n) => (
+                  <span
+                    key={n.label}
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: n.color,
+                      background: n.color + "18",
+                      border: `1px solid ${n.color}40`,
+                      padding: "7px 15px",
+                      borderRadius: 999,
+                    }}
+                  >
+                    {n.label}
+                  </span>
+                ))}
+              </div>
             </div>
-            <h2
-              className="font-display"
-              style={{
-                fontSize: "clamp(26px,3.2vw,38px)",
-                margin: "0 0 24px",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Connected to the world, rooted in Nepal
-            </h2>
+
+            {/* Right: body paragraph */}
             <p
               style={{
-                fontSize: 18,
-                lineHeight: 1.72,
+                fontSize: 17,
+                lineHeight: 1.78,
                 color: "#454953",
                 margin: 0,
+                paddingTop: 4,
               }}
             >
               We work alongside{" "}
@@ -338,13 +371,25 @@ export default function AboutScreen() {
           <div
             className="rg-2 inset-card"
             style={{
-              background: "#15161A",
+              background: "linear-gradient(120deg,#39406E,#15161A)",
               borderRadius: 28,
               color: "#fff",
               gap: 48,
+              position: "relative",
+              overflow: "hidden",
             }}
           >
-            <div>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: "radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.5px)",
+                backgroundSize: "26px 26px",
+                opacity: 0.4,
+                pointerEvents: "none",
+              }}
+            />
+            <div style={{ position: "relative" }}>
               <div
                 style={{
                   fontSize: 13,
@@ -360,8 +405,8 @@ export default function AboutScreen() {
               <h2
                 className="font-display"
                 style={{
-                  fontSize: "clamp(24px,3vw,34px)",
-                  margin: "0 0 14px",
+                  fontSize: "clamp(26px,3.2vw,38px)",
+                  margin: "0 0 16px",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -371,47 +416,54 @@ export default function AboutScreen() {
                 style={{
                   fontSize: 16,
                   lineHeight: 1.6,
-                  color: "#C2C6CE",
+                  opacity: 0.9,
                   margin: "0 0 28px",
                   maxWidth: "30em",
                 }}
               >
-                Want to partner, host a workshop, or request a tailored training
-                for your school, newsroom, local government or civil society
-                organisation? We deliver in English, Nepali or both.
+                Want to partner, request a training, or just say hello? Fill in
+                the form and we will get back to you within three working days.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { icon: "✉", text: "info@oknp.org" },
-                  { icon: "📍", text: "Kathmandu, Nepal" },
-                  { icon: "🌐", text: "oknp.org" },
+                  { icon: "✉", content: <a href="mailto:info@oknp.org" style={{ color: "#fff", fontWeight: 600, fontSize: 15 }}>info@oknp.org</a> },
+                  { icon: "📍", content: <span style={{ fontWeight: 600, fontSize: 15 }}>Kathmandu, Nepal</span> },
+                  { icon: "🌐", content: <a href="https://oknp.org" target="_blank" rel="noopener noreferrer" style={{ color: "#fff", fontWeight: 600, fontSize: 15 }}>oknp.org</a> },
                 ].map((item) => (
                   <div key={item.icon} style={{ display: "flex", alignItems: "center", gap: 12 }}>
                     <span
                       style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: 10,
-                        background: "rgba(56,216,252,.18)",
+                        width: 34,
+                        height: 34,
+                        borderRadius: 9,
+                        background: "rgba(56,216,252,.2)",
                         color: "#38D8FC",
                         display: "inline-flex",
                         alignItems: "center",
                         justifyContent: "center",
+                        flexShrink: 0,
+                        fontSize: 15,
                       }}
                     >
                       {item.icon}
                     </span>
-                    <span style={{ fontWeight: 600, fontSize: 15 }}>{item.text}</span>
+                    {item.content}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 12, justifyContent: "center" }}>
+            <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 12 }}>
               <input
                 placeholder="Your name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
+                style={{ border: "none", borderRadius: 12, padding: "14px 18px", fontSize: 15, outline: "none" }}
+              />
+              <input
+                placeholder="Organisation"
+                value={form.org}
+                onChange={(e) => setForm({ ...form, org: e.target.value })}
                 style={{ border: "none", borderRadius: 12, padding: "14px 18px", fontSize: 15, outline: "none" }}
               />
               <input
@@ -421,9 +473,27 @@ export default function AboutScreen() {
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 style={{ border: "none", borderRadius: 12, padding: "14px 18px", fontSize: 15, outline: "none" }}
               />
+              <select
+                value={form.type}
+                onChange={(e) => setForm({ ...form, type: e.target.value })}
+                style={{
+                  border: "none",
+                  borderRadius: 12,
+                  padding: "14px 18px",
+                  fontSize: 15,
+                  outline: "none",
+                  color: form.type ? "#15161A" : "#828893",
+                }}
+              >
+                <option value="">Type of enquiry</option>
+                <option>Training request</option>
+                <option>Partnership</option>
+                <option>General enquiry</option>
+                <option>Other</option>
+              </select>
               <textarea
-                placeholder="How can we help?"
-                rows={4}
+                placeholder="Tell us how we can help — include any details about your team, location or timing."
+                rows={3}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 style={{
@@ -441,7 +511,7 @@ export default function AboutScreen() {
                 style={{
                   background: "#38D8FC",
                   color: "#06303C",
-                  padding: 14,
+                  padding: 16,
                   borderRadius: 12,
                   fontWeight: 700,
                   fontSize: 15,

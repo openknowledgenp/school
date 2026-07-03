@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "@/components/Img";
 import { TIMELINE_YEARS } from "@/lib/data";
 
 const TAG_COLORS: Record<string, string> = {
@@ -66,79 +67,103 @@ export default function ProjectsScreen() {
   const totalVisible = filtered.reduce((sum, yr) => sum + yr.events.length, 0);
 
   return (
-    <div
-      className="animate-fade-up"
-      style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 28px 88px" }}
-    >
-      {/* Page header */}
-      <div style={{ maxWidth: "44em", marginBottom: 40 }}>
-        <div
-          style={{
-            fontSize: 14,
-            fontWeight: 700,
-            letterSpacing: ".08em",
-            textTransform: "uppercase",
-            color: "#717FDA",
-            marginBottom: 12,
-          }}
-        >
-          Our Work
-        </div>
-        <h1
-          className="font-display"
-          style={{
-            fontSize: "clamp(34px,4.5vw,52px)",
-            margin: "0 0 18px",
-            letterSpacing: "-0.025em",
-            fontWeight: 800,
-            lineHeight: 1.08,
-          }}
-        >
-          Ten years of digital, data and{" "}
-          <span style={{ color: "#38D8FC" }}>AI literacy</span>
-        </h1>
-        <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
-          A track record of data, digital and AI literacy programmes across Nepal,
-          from community datathons to national conferences to hands-on training
-          for local government.
-        </p>
-      </div>
+    <div className="animate-fade-up">
 
-      {/* Summary stats */}
-      <div
-        className="rg-4"
-        style={{
-          gap: 16,
-          marginBottom: 44,
-        }}
-      >
-        {SUMMARY_STATS.map((s) => (
+      {/* ── Header + stats — white ───────────────────────────────── */}
+      <section style={{ background: "#fff", padding: "68px 0 72px" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
+          {/* Page header */}
           <div
-            key={s.label}
-            style={{
-              background: "#fff",
-              border: "1px solid #E2E8EB",
-              borderRadius: 16,
-              padding: "20px 22px",
-            }}
+            className="rg-hero"
+            style={{ gap: 56, alignItems: "center", marginBottom: 48 }}
           >
+            <div>
+              <div
+                style={{
+                  fontSize: 14,
+                  fontWeight: 700,
+                  letterSpacing: ".08em",
+                  textTransform: "uppercase",
+                  color: "#717FDA",
+                  marginBottom: 12,
+                }}
+              >
+                Our Work
+              </div>
+              <h1
+                className="font-display"
+                style={{
+                  fontSize: "clamp(34px,4.5vw,52px)",
+                  margin: "0 0 18px",
+                  letterSpacing: "-0.025em",
+                  fontWeight: 800,
+                  lineHeight: 1.08,
+                }}
+              >
+                Ten years of digital, data and{" "}
+                <span style={{ color: "#38D8FC" }}>AI literacy</span>
+              </h1>
+              <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
+                A track record of data, digital and AI literacy programmes across Nepal,
+                from community datathons to national conferences to hands-on training
+                for local government.
+              </p>
+            </div>
+
             <div
-              className="font-display"
+              className="mobile-hidden"
               style={{
-                fontSize: "clamp(28px,3.2vw,38px)",
-                fontWeight: 700,
-                lineHeight: 1,
-                color: s.color,
+                aspectRatio: "3/2",
+                borderRadius: 24,
+                overflow: "hidden",
+                position: "relative",
+                boxShadow: "0 16px 48px -12px rgba(20,22,30,.28)",
               }}
             >
-              {s.num}
-            </div>
-            <div style={{ marginTop: 8, fontSize: 13, color: "#5A636B", fontWeight: 600 }}>
-              {s.label}
+              <Image
+                src="/uploads/photo-conference.jpg"
+                alt="Open Data conference Nepal"
+                fill
+                style={{ objectFit: "cover", objectPosition: "center 40%" }}
+              />
             </div>
           </div>
-        ))}
-      </div>
+
+          {/* Summary stats */}
+          <div className="rg-4" style={{ gap: 16 }}>
+            {SUMMARY_STATS.map((s) => (
+              <div
+                key={s.label}
+                style={{
+                  background: "#F6F8FA",
+                  border: "1px solid #E2E8EB",
+                  borderRadius: 16,
+                  padding: "20px 22px",
+                }}
+              >
+                <div
+                  className="font-display"
+                  style={{
+                    fontSize: "clamp(28px,3.2vw,38px)",
+                    fontWeight: 700,
+                    lineHeight: 1,
+                    color: s.color,
+                  }}
+                >
+                  {s.num}
+                </div>
+                <div style={{ marginTop: 8, fontSize: 13, color: "#5A636B", fontWeight: 600 }}>
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Filter + timeline — gray ─────────────────────────────── */}
+      <section style={{ padding: "56px 0 96px" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
 
       {/* Tag filter bar */}
       <div style={{ marginBottom: 44 }}>
@@ -371,6 +396,9 @@ export default function ProjectsScreen() {
           ))}
         </div>
       )}
+        </div>
+      </section>
+
     </div>
   );
 }

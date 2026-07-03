@@ -171,17 +171,16 @@ export default function TrainingScreen() {
             style={{
               aspectRatio: "4/3",
               borderRadius: 24,
-              background: "rgba(56,216,252,.08)",
-              border: "1px solid #E2E8EB",
-              position: "relative",
               overflow: "hidden",
+              position: "relative",
+              boxShadow: "0 16px 48px -12px rgba(20,22,30,.28)",
             }}
           >
             <Image
-              src="/uploads/board.png"
-              alt="Training illustration"
+              src="/uploads/photo-tulsipur-training.jpg"
+              alt="Training session at Tulsipur Sub-Metropolitan City"
               fill
-              style={{ objectFit: "contain", padding: 32 }}
+              style={{ objectFit: "cover", objectPosition: "center 45%" }}
             />
           </div>
         </div>
@@ -230,16 +229,18 @@ export default function TrainingScreen() {
                 <div style={{ padding: 28 }}>
                   <div
                     style={{
-                      width: 56,
-                      height: 56,
-                      borderRadius: 14,
+                      width: 68,
+                      height: 68,
+                      borderRadius: "50%",
                       background: f.bg,
+                      border: `1.5px solid ${f.color}40`,
+                      boxShadow: `0 0 0 5px ${f.color}15, 0 6px 20px ${f.color}28`,
                       position: "relative",
                       overflow: "hidden",
-                      marginBottom: 18,
+                      marginBottom: 20,
                     }}
                   >
-                    <Image src={f.icon} alt="" fill style={{ objectFit: "contain", padding: 8 }} />
+                    <Image src={f.icon} alt="" fill style={{ objectFit: "contain", padding: 12 }} />
                   </div>
                   <h3 className="font-display" style={{ fontSize: 19, margin: "0 0 10px" }}>
                     {f.title}
@@ -295,16 +296,18 @@ export default function TrainingScreen() {
               >
                 <div
                   style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 14,
+                    width: 68,
+                    height: 68,
+                    borderRadius: "50%",
                     background: a.bg,
+                    border: `1.5px solid ${a.color}40`,
+                    boxShadow: `0 0 0 5px ${a.color}15, 0 6px 20px ${a.color}28`,
                     position: "relative",
                     overflow: "hidden",
-                    marginBottom: 16,
+                    marginBottom: 18,
                   }}
                 >
-                  <Image src={a.icon} alt="" fill style={{ objectFit: "contain", padding: 8 }} />
+                  <Image src={a.icon} alt="" fill style={{ objectFit: "contain", padding: 12 }} />
                 </div>
                 <h4 className="font-display" style={{ margin: "0 0 10px", fontSize: 18 }}>
                   {a.title}
@@ -448,9 +451,30 @@ export default function TrainingScreen() {
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { icon: "✉", text: "info@oknp.org" },
-                  { icon: "📍", text: "Kathmandu, Nepal" },
-                  { icon: "🌐", text: "oknp.org" },
+                  {
+                    icon: "✉",
+                    content: (
+                      <a href="mailto:info@oknp.org" style={{ color: "#fff", fontWeight: 600, fontSize: 14, opacity: 0.9, marginTop: 7 }}>
+                        info@oknp.org
+                      </a>
+                    ),
+                  },
+                  {
+                    icon: "📍",
+                    content: (
+                      <span style={{ fontSize: 14, opacity: 0.9, lineHeight: 1.5, marginTop: 7 }}>
+                        Kathmandu, Nepal
+                      </span>
+                    ),
+                  },
+                  {
+                    icon: "🌐",
+                    content: (
+                      <a href="https://oknp.org" target="_blank" rel="noopener noreferrer" style={{ color: "#fff", fontWeight: 600, fontSize: 14, opacity: 0.9, marginTop: 7 }}>
+                        oknp.org
+                      </a>
+                    ),
+                  },
                 ].map((item) => (
                   <div
                     key={item.icon}
@@ -472,9 +496,7 @@ export default function TrainingScreen() {
                     >
                       {item.icon}
                     </span>
-                    <span style={{ fontSize: 14, opacity: 0.9, lineHeight: 1.5, marginTop: 7 }}>
-                      {item.text}
-                    </span>
+                    {item.content}
                   </div>
                 ))}
               </div>
