@@ -1,7 +1,7 @@
 "use client";
 import Image from "@/components/Img";
 import { useRouter } from "next/navigation";
-import { COURSES, PROJECTS, STATS, PARTNERS } from "@/lib/data";
+import { COURSES, PROJECTS, STATS } from "@/lib/data";
 
 const CARD: React.CSSProperties = {
   background: "#fff",
@@ -71,20 +71,6 @@ export default function HomeScreen() {
                 }}
               >
                 Request a training →
-              </button>
-              <button
-                onClick={() => router.push("/resources")}
-                style={{
-                  background: "transparent",
-                  border: "1.5px solid #15161A",
-                  color: "#15161A",
-                  padding: "15px 28px",
-                  borderRadius: 999,
-                  fontWeight: 600,
-                  fontSize: 16,
-                }}
-              >
-                Browse resources
               </button>
             </div>
           </div>
@@ -580,139 +566,14 @@ export default function HomeScreen() {
         </div>
       </section>
 
-      {/* ── Resources promo ───────────────────────────────────────── */}
-      <section style={{ background: "#fff", padding: "80px 0 24px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
-          <div
-            className="rg-2"
-            style={{
-              ...CARD,
-              borderRadius: 28,
-              padding: "44px 48px",
-              gap: 48,
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <div className="section-label" style={{ color: "#717FDA", marginBottom: 14 }}>
-                Open resources
-              </div>
-              <h2
-                className="font-display"
-                style={{
-                  fontSize: "clamp(24px,3vw,36px)",
-                  margin: "0 0 14px",
-                  letterSpacing: "-0.025em",
-                  fontWeight: 700,
-                }}
-              >
-                Guides, toolkits &amp; datasets, free to download
-              </h2>
-              <p
-                style={{
-                  fontSize: 16,
-                  lineHeight: 1.65,
-                  color: "#5A636B",
-                  margin: "0 0 28px",
-                }}
-              >
-                Everything we make is openly licensed. Use our materials to teach,
-                train and run your own data and digital literacy sessions.
-              </p>
-              <button
-                onClick={() => router.push("/resources")}
-                style={{
-                  background: "#38D8FC",
-                  color: "#06303C",
-                  padding: "14px 26px",
-                  borderRadius: 999,
-                  fontWeight: 700,
-                  fontSize: 15,
-                }}
-              >
-                Browse all resources →
-              </button>
-            </div>
-
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-              {[
-                { icon: "/uploads/books.png", label: "Guides", sub: "Step-by-step handbooks" },
-                { icon: "/uploads/service.png", label: "Toolkits", sub: "Slides & activity packs" },
-                { icon: "/uploads/create-open-data.png", label: "Datasets", sub: "Ready-to-use samples" },
-                { icon: "/uploads/governance.png", label: "Templates", sub: "Checklists & cheatsheets" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  style={{
-                    background: "#F4F7F9",
-                    border: "1px solid rgba(0,0,0,0.05)",
-                    borderRadius: 16,
-                    padding: 18,
-                  }}
-                >
-                  <div style={{ width: 44, height: 44, position: "relative" }}>
-                    <Image src={item.icon} alt="" fill style={{ objectFit: "contain" }} />
-                  </div>
-                  <div style={{ fontWeight: 700, marginTop: 10, fontSize: 15 }}>{item.label}</div>
-                  <div style={{ fontSize: 13, color: "#828893", marginTop: 2 }}>{item.sub}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Partners ──────────────────────────────────────────────── */}
-      <section style={{ padding: "72px 0 24px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px", textAlign: "center" }}>
-          <div
-            style={{
-              fontSize: 12,
-              fontWeight: 700,
-              letterSpacing: ".12em",
-              textTransform: "uppercase",
-              color: "#B0B7BF",
-              marginBottom: 28,
-            }}
-          >
-            Partners &amp; funders
-          </div>
-          <div className="rg-6" style={{ gap: 14 }}>
-            {PARTNERS.map((name) => (
-              <div
-                key={name}
-                style={{
-                  height: 60,
-                  border: "1px solid rgba(0,0,0,0.07)",
-                  borderRadius: 12,
-                  background: "#FAFAFA",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#6B7280",
-                  fontWeight: 700,
-                  fontSize: 11,
-                  textAlign: "center",
-                  padding: "0 10px",
-                  letterSpacing: "0.01em",
-                }}
-              >
-                {name}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Contact CTA ───────────────────────────────────────────── */}
       <section style={{ padding: "72px 0 96px" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
-            className="rg-hero-cta"
+            className="rg-hero-cta inset-card"
             style={{
               background: "linear-gradient(120deg,#39406E,#15161A)",
               borderRadius: 28,
-              padding: "56px 52px",
               color: "#fff",
               position: "relative",
               overflow: "hidden",

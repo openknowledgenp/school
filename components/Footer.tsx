@@ -5,7 +5,6 @@ import Image from "@/components/Img";
 const EXPLORE_LINKS = [
   { href: "/training", label: "Training" },
   { href: "/courses", label: "Courses" },
-  { href: "/resources", label: "Resources" },
   { href: "/our-work", label: "Our Work" },
 ];
 
@@ -144,7 +143,7 @@ export default function Footer() {
             Organisation
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "flex-start" }}>
-            {(["About us", "Contact", "Get involved"] as const).map((label) => (
+            {(["About us", "Contact"] as const).map((label) => (
               <Link
                 key={label}
                 href="/about"
@@ -168,14 +167,6 @@ export default function Footer() {
               info@oknp.org
             </a>
             <span>Kathmandu, Nepal</span>
-            <a
-              href="https://oknp.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "#9AA0A8" }}
-            >
-              oknp.org
-            </a>
           </div>
         </div>
       </div>
@@ -207,7 +198,6 @@ export default function Footer() {
             </a>
             .
           </span>
-          <span>© Open Knowledge Foundation Nepal</span>
         </div>
       </div>
     </footer>

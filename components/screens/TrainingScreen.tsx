@@ -125,9 +125,13 @@ export default function TrainingScreen() {
                 fontSize: "clamp(34px,4.5vw,52px)",
                 margin: "0 0 20px",
                 letterSpacing: "-0.025em",
+                fontWeight: 800,
+                lineHeight: 1.08,
               }}
             >
-              Tailor-made training for your team or community
+              Tailor-made{" "}
+              <span style={{ color: "#38D8FC" }}>training</span>{" "}
+              for your team or community
             </h1>
             <p
               style={{
@@ -386,11 +390,10 @@ export default function TrainingScreen() {
       >
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
-            className="rg-2"
+            className="rg-2 inset-card"
             style={{
               background: "linear-gradient(120deg,#39406E,#15161A)",
               borderRadius: 28,
-              padding: "52px 48px",
               color: "#fff",
               gap: 48,
               position: "relative",

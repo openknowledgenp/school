@@ -90,9 +90,12 @@ export default function ProjectsScreen() {
             fontSize: "clamp(34px,4.5vw,52px)",
             margin: "0 0 18px",
             letterSpacing: "-0.025em",
+            fontWeight: 800,
+            lineHeight: 1.08,
           }}
         >
-          Ten years of digital, data and AI literacy
+          Ten years of digital, data and{" "}
+          <span style={{ color: "#38D8FC" }}>AI literacy</span>
         </h1>
         <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
           A track record of data, digital and AI literacy programmes across Nepal,

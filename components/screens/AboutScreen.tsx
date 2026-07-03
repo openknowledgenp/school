@@ -47,9 +47,13 @@ export default function AboutScreen() {
                 fontSize: "clamp(32px,4.2vw,48px)",
                 margin: "0 0 20px",
                 letterSpacing: "-0.025em",
+                fontWeight: 800,
+                lineHeight: 1.08,
               }}
             >
-              A community for open knowledge in Nepal
+              A community for{" "}
+              <span style={{ color: "#717FDA" }}>open knowledge</span>{" "}
+              in Nepal
             </h1>
             <p style={{ fontSize: 17, lineHeight: 1.64, color: "#454953", margin: "0 0 16px" }}>
               Open Knowledge Foundation Nepal is the Nepal chapter of the global
@@ -70,19 +74,17 @@ export default function AboutScreen() {
           <div
             className="mobile-hidden"
             style={{
-              aspectRatio: "1/1",
+              aspectRatio: "3/2",
               borderRadius: 24,
-              background: "rgba(56,216,252,.08)",
-              border: "1px solid #E2E8EB",
-              position: "relative",
               overflow: "hidden",
+              position: "relative",
             }}
           >
             <Image
-              src="/uploads/collaboration.png"
-              alt="Team collaboration"
+              src="/uploads/wid-conference-2025.jpg"
+              alt="Women in Data Conference 2025 Nepal"
               fill
-              style={{ objectFit: "contain", padding: 32 }}
+              style={{ objectFit: "cover", objectPosition: "center 30%" }}
             />
           </div>
         </div>
@@ -273,97 +275,59 @@ export default function AboutScreen() {
         </div>
       </section>
 
-      {/* ── Part of a global network — gray ──────────────────────── */}
-      <section style={{ padding: "80px 0" }}>
+      {/* ── Part of a global network — white ─────────────────────── */}
+      <section style={{ background: "#fff", padding: "80px 0" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
-            className="rg-2"
             style={{
-              background: "linear-gradient(120deg,#39406E,#15161A)",
-              borderRadius: 28,
-              padding: "52px 56px",
-              color: "#fff",
-              gap: 56,
-              alignItems: "center",
-              position: "relative",
-              overflow: "hidden",
+              borderTop: "2px solid #38D8FC",
+              paddingTop: 40,
+              maxWidth: "68em",
             }}
           >
             <div
               style={{
-                position: "absolute",
-                inset: 0,
-                backgroundImage: "radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.4px)",
-                backgroundSize: "26px 26px",
-                opacity: 0.4,
-                pointerEvents: "none",
-              }}
-            />
-            <div style={{ position: "relative" }}>
-              <div
-                style={{
-                  fontSize: 13,
-                  fontWeight: 700,
-                  letterSpacing: ".1em",
-                  textTransform: "uppercase",
-                  color: "#38D8FC",
-                  marginBottom: 12,
-                }}
-              >
-                Part of a global network
-              </div>
-              <h2
-                className="font-display"
-                style={{
-                  fontSize: "clamp(24px,3vw,34px)",
-                  margin: "0 0 16px",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                Connected to the world, rooted in Nepal
-              </h2>
-              <p style={{ fontSize: 16, lineHeight: 1.68, opacity: 0.9, margin: 0 }}>
-                We work alongside Open Knowledge Foundation and its chapters
-                worldwide, co-hosting global events like Open Data Day, contributing
-                to the international Open Data Handbook, and bringing tools like the
-                Open Data Editor to communities across Nepal and the wider
-                Asia-Pacific region. This learning platform carries that mission
-                forward as part of the School of Data, the global community that
-                helps people use data effectively, adapted here for Nepal.
-              </p>
-            </div>
-            <div
-              style={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                gap: 14,
+                fontSize: 13,
+                fontWeight: 700,
+                letterSpacing: ".1em",
+                textTransform: "uppercase",
+                color: "#38D8FC",
+                marginBottom: 16,
               }}
             >
-              {[
-                { label: "Open Knowledge Foundation", icon: "🌐" },
-                { label: "Open Data Day — global & Nepal", icon: "📅" },
-                { label: "Open Data Handbook", icon: "📖" },
-                { label: "Open Data Editor", icon: "🔧" },
-                { label: "School of Data", icon: "🏫" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 14,
-                    background: "rgba(255,255,255,.08)",
-                    border: "1px solid rgba(255,255,255,.12)",
-                    borderRadius: 12,
-                    padding: "14px 18px",
-                  }}
-                >
-                  <span style={{ fontSize: 20 }}>{item.icon}</span>
-                  <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.92 }}>{item.label}</span>
-                </div>
-              ))}
+              Part of a global network
             </div>
+            <h2
+              className="font-display"
+              style={{
+                fontSize: "clamp(26px,3.2vw,38px)",
+                margin: "0 0 24px",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Connected to the world, rooted in Nepal
+            </h2>
+            <p
+              style={{
+                fontSize: 18,
+                lineHeight: 1.72,
+                color: "#454953",
+                margin: 0,
+              }}
+            >
+              We work alongside{" "}
+              <strong style={{ color: "#15161A" }}>Open Knowledge Foundation</strong>{" "}
+              and its chapters worldwide, co-hosting global events like{" "}
+              <strong style={{ color: "#15161A" }}>Open Data Day</strong>, contributing
+              to the international{" "}
+              <strong style={{ color: "#15161A" }}>Open Data Handbook</strong>, and
+              bringing tools like the{" "}
+              <strong style={{ color: "#15161A" }}>Open Data Editor</strong> to
+              communities across Nepal and the wider Asia-Pacific region. This learning
+              platform carries that mission forward as part of the{" "}
+              <strong style={{ color: "#15161A" }}>School of Data</strong>, the global
+              community that helps people use data effectively, adapted here for Nepal.
+            </p>
           </div>
         </div>
       </section>
@@ -372,11 +336,10 @@ export default function AboutScreen() {
       <section style={{ padding: "0 0 96px" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
-            className="rg-2"
+            className="rg-2 inset-card"
             style={{
               background: "#15161A",
               borderRadius: 28,
-              padding: "52px 48px",
               color: "#fff",
               gap: 48,
             }}
