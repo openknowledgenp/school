@@ -20,7 +20,7 @@ const gloock = Gloock({
 });
 
 const SITE_URL = "https://schoolofdata.oknp.org";
-const OG_IMAGE = `${SITE_URL}/uploads/wid-conference-2025.jpg`;
+const OG_IMAGE = `${SITE_URL}/uploads/photo-conference.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: "School of Data Nepal",
   },
   description:
-    "Open Knowledge Foundation Nepal builds practical data, digital and AI literacy skills through free courses, workshops and open resources — training 2,000+ people across 15 districts of Nepal.",
+    "Open Knowledge Foundation Nepal builds practical data, digital and AI literacy skills through free courses, workshops and open resources. Training 2,000+ people across 15 districts of Nepal.",
   keywords: [
     "data literacy Nepal",
     "digital literacy Nepal",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "School of Data Nepal",
     url: SITE_URL,
-    title: "School of Data Nepal — Digital, Data and AI Literacy",
+    title: "School of Data Nepal: Digital, Data and AI Literacy",
     description:
-      "Free courses, workshops and resources in open data, digital literacy and AI — built by Open Knowledge Foundation Nepal for communities across the country.",
+      "Free courses, workshops and resources in open data, digital literacy and AI, built by Open Knowledge Foundation Nepal for communities across the country.",
     images: [{ url: OG_IMAGE, width: 1600, height: 1067, alt: "School of Data Nepal training event" }],
   },
   twitter: {
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  name: "School of Data — Open Knowledge Foundation Nepal",
+  name: "School of Data, Open Knowledge Foundation Nepal",
   alternateName: ["OKNP", "Open Knowledge Nepal", "School of Data Nepal"],
   url: SITE_URL,
   logo: `${SITE_URL}/assets/logo.png`,

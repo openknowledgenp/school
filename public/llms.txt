@@ -1,5 +1,5 @@
 # School of Data Nepal
-> Open Knowledge Foundation Nepal — building data, digital and AI literacy for communities across Nepal since 2013.
+> Open Knowledge Foundation Nepal: building data, digital and AI literacy for communities across Nepal since 2013.
 
 ## About
 
@@ -17,9 +17,9 @@ School of Data Nepal is run by Open Knowledge Foundation Nepal (OKNP), the Nepal
 
 ### Three data literacies
 We build capacity across three interconnected areas:
-1. **Open Data literacy** — understanding and using open datasets, government data, and public information
-2. **Digital literacy** — practical digital skills, online safety, and digital security
-3. **AI literacy** — understanding and critically engaging with artificial intelligence systems
+1. **Open Data literacy**: understanding and using open datasets, government data, and public information
+2. **Digital literacy**: practical digital skills, online safety, and digital security
+3. **AI literacy**: understanding and critically engaging with artificial intelligence systems
 
 ### Free courses
 All courses are free and openly licensed. Current catalogue includes:
@@ -55,9 +55,9 @@ To request a training: info@oknp.org or use the form at https://schoolofdata.okn
 
 ## Global network
 
-OKNP is part of the Open Knowledge Network — a global network of chapters and affiliates working to make open knowledge freely available worldwide. Peer organisations include Open Knowledge Foundation (UK), Open Knowledge Germany, Open Knowledge Brazil, and 30+ other national chapters.
+OKNP is part of the Open Knowledge Network, a global network of chapters and affiliates working to make open knowledge freely available worldwide. Peer organisations include Open Knowledge Foundation (UK), Open Knowledge Germany, Open Knowledge Brazil, and 30+ other national chapters.
 
 ## Optional: full site content
 
 - Courses page: https://schoolofdata.oknp.org/courses
-- Our Work timeline (2017–2026): https://schoolofdata.oknp.org/our-work
+- Our Work timeline (2017-2026): https://schoolofdata.oknp.org/our-work

@@ -8,20 +8,20 @@ const PAGE_URL = `${SITE_URL}/courses`;
 export const metadata: Metadata = {
   title: "Courses",
   description:
-    "Free, openly licensed courses in open data, data visualisation, gender data, AI, digital security, and data journalism — built from real Nepali examples.",
+    "Free, openly licensed courses in open data, data visualisation, gender data, AI, digital security, and data journalism. Built from real Nepali examples.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
     title: "Free Data & Digital Literacy Courses | School of Data Nepal",
     description:
-      "Eleven free courses covering open data, AI literacy, data journalism, gender data, digital security, and more — designed for Nepal, open to all.",
+      "Eleven free courses covering open data, AI literacy, data journalism, gender data, digital security, and more. Designed for Nepal, open to all.",
   },
 };
 
 const courseList = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "School of Data Nepal — Free Courses",
+  name: "School of Data Nepal: Free Courses",
   url: PAGE_URL,
   description: "Free data, digital and AI literacy courses by Open Knowledge Foundation Nepal",
   numberOfItems: 11,

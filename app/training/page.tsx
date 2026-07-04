@@ -8,7 +8,7 @@ const PAGE_URL = `${SITE_URL}/training`;
 export const metadata: Metadata = {
   title: "Training",
   description:
-    "Request a tailored data, digital or AI literacy workshop for your organisation, school, newsroom or local government — delivered across Nepal by Open Knowledge Foundation Nepal.",
+    "Request a tailored data, digital or AI literacy workshop for your organisation, school, newsroom or local government. Delivered across Nepal by Open Knowledge Foundation Nepal.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,
@@ -24,7 +24,7 @@ const service = {
   name: "Data, Digital and AI Literacy Training",
   serviceType: "Educational Training",
   description:
-    "Tailored in-person and virtual workshops in data literacy, digital literacy, AI literacy, data journalism, gender data, digital security and OpenStreetMap — delivered across Nepal.",
+    "Tailored in-person and virtual workshops in data literacy, digital literacy, AI literacy, data journalism, gender data, digital security and OpenStreetMap. Delivered across Nepal.",
   provider: {
     "@type": "EducationalOrganization",
     name: "Open Knowledge Foundation Nepal",
