@@ -31,9 +31,9 @@ export default function AboutScreen() {
           <div>
             <div
               style={{
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: 700,
-                letterSpacing: ".08em",
+                letterSpacing: ".1em",
                 textTransform: "uppercase",
                 color: "#717FDA",
                 marginBottom: 12,
@@ -44,7 +44,7 @@ export default function AboutScreen() {
             <h1
               className="font-display"
               style={{
-                fontSize: "clamp(32px,4.2vw,48px)",
+                fontSize: "clamp(36px,4.5vw,54px)",
                 margin: "0 0 20px",
                 letterSpacing: "-0.025em",
                 fontWeight: 800,
@@ -108,7 +108,7 @@ export default function AboutScreen() {
           <h2
             className="font-display"
             style={{
-              fontSize: "clamp(26px,3.2vw,36px)",
+              fontSize: "clamp(28px,3.4vw,42px)",
               margin: "0 0 20px",
               letterSpacing: "-0.02em",
               maxWidth: "22em",
@@ -181,7 +181,7 @@ export default function AboutScreen() {
                 >
                   <Image src={item.icon} alt="" fill style={{ objectFit: "contain", padding: 11 }} />
                 </div>
-                <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: 18 }}>
+                <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: 17 }}>
                   {item.title}
                 </h4>
                 <p style={{ margin: 0, fontSize: 14, color: "#5A636B", lineHeight: 1.58 }}>
@@ -211,7 +211,7 @@ export default function AboutScreen() {
           <h2
             className="font-display"
             style={{
-              fontSize: "clamp(26px,3.2vw,36px)",
+              fontSize: "clamp(28px,3.4vw,42px)",
               margin: "0 0 36px",
               letterSpacing: "-0.02em",
             }}
@@ -267,7 +267,7 @@ export default function AboutScreen() {
                 >
                   <Image src={v.icon} alt="" fill style={{ objectFit: "contain", padding: 11 }} />
                 </div>
-                <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: 18 }}>
+                <h4 className="font-display" style={{ margin: "0 0 8px", fontSize: 17 }}>
                   {v.title}
                 </h4>
                 <p style={{ margin: 0, fontSize: 14, color: "#5A636B", lineHeight: 1.55 }}>
@@ -303,7 +303,7 @@ export default function AboutScreen() {
               <h2
                 className="font-display"
                 style={{
-                  fontSize: "clamp(26px,3.2vw,38px)",
+                  fontSize: "clamp(28px,3.4vw,42px)",
                   margin: "0 0 28px",
                   letterSpacing: "-0.02em",
                   lineHeight: 1.12,
@@ -366,7 +366,7 @@ export default function AboutScreen() {
       </section>
 
       {/* ── Get in touch — gray ───────────────────────────────────── */}
-      <section style={{ padding: "0 0 96px" }}>
+      <section style={{ padding: "72px 0 96px" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
             className="rg-2 inset-card"
@@ -405,7 +405,7 @@ export default function AboutScreen() {
               <h2
                 className="font-display"
                 style={{
-                  fontSize: "clamp(26px,3.2vw,38px)",
+                  fontSize: "clamp(28px,3.4vw,42px)",
                   margin: "0 0 16px",
                   letterSpacing: "-0.02em",
                 }}

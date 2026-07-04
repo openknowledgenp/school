@@ -80,9 +80,9 @@ export default function ProjectsScreen() {
             <div>
               <div
                 style={{
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: 700,
-                  letterSpacing: ".08em",
+                  letterSpacing: ".1em",
                   textTransform: "uppercase",
                   color: "#717FDA",
                   marginBottom: 12,
@@ -93,7 +93,7 @@ export default function ProjectsScreen() {
               <h1
                 className="font-display"
                 style={{
-                  fontSize: "clamp(34px,4.5vw,52px)",
+                  fontSize: "clamp(36px,4.5vw,54px)",
                   margin: "0 0 18px",
                   letterSpacing: "-0.025em",
                   fontWeight: 800,
@@ -103,7 +103,7 @@ export default function ProjectsScreen() {
                 Ten years of digital, data and{" "}
                 <span style={{ color: "#38D8FC" }}>AI literacy</span>
               </h1>
-              <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
+              <p style={{ fontSize: 17, lineHeight: 1.65, color: "#454953", margin: 0 }}>
                 A track record of data, digital and AI literacy programmes across Nepal,
                 from community datathons to national conferences to hands-on training
                 for local government.

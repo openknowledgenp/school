@@ -11,9 +11,9 @@ export default function CoursesScreen() {
           <div style={{ maxWidth: "52em" }}>
             <div
               style={{
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: 700,
-                letterSpacing: ".08em",
+                letterSpacing: ".1em",
                 textTransform: "uppercase",
                 color: "#717FDA",
                 marginBottom: 12,
@@ -24,7 +24,7 @@ export default function CoursesScreen() {
             <h1
               className="font-display"
               style={{
-                fontSize: "clamp(34px,4.5vw,52px)",
+                fontSize: "clamp(36px,4.5vw,54px)",
                 margin: "0 0 18px",
                 letterSpacing: "-0.025em",
                 fontWeight: 800,
@@ -34,7 +34,7 @@ export default function CoursesScreen() {
               Skills you can start using{" "}
               <span style={{ color: "#717FDA" }}>right away</span>
             </h1>
-            <p style={{ fontSize: 18, lineHeight: 1.62, color: "#454953", margin: 0 }}>
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: "#454953", margin: 0 }}>
               Our courses are short, modular and built from real Nepali examples.
               They draw on a decade of training rooms in Kathmandu, Pokhara,
               Butwal, Tulsipur, Dang, Birgunj, Janakpurdham, Simta, Lekbeshi,

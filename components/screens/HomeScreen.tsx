@@ -32,7 +32,7 @@ export default function HomeScreen() {
             <h1
               className="font-display"
               style={{
-                fontSize: "clamp(34px,4vw,58px)",
+                fontSize: "clamp(36px,4.5vw,54px)",
                 lineHeight: 1.06,
                 letterSpacing: "-0.025em",
                 margin: "0 0 20px",
@@ -45,7 +45,7 @@ export default function HomeScreen() {
             </h1>
             <p
               style={{
-                fontSize: 16,
+                fontSize: 17,
                 lineHeight: 1.65,
                 color: "#454953",
                 maxWidth: "30em",
@@ -189,7 +189,7 @@ export default function HomeScreen() {
       </section>
 
       {/* ── Three literacies ──────────────────────────────────────── */}
-      <section style={{ background: "#fff", padding: "88px 0 24px" }}>
+      <section style={{ background: "#fff", padding: "80px 0 24px" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div style={{ textAlign: "center", maxWidth: "40em", margin: "0 auto 44px" }}>
             <div className="section-label" style={{ color: "#717FDA", marginBottom: 14, justifyContent: "center" }}>
@@ -198,7 +198,7 @@ export default function HomeScreen() {
             <h2
               className="font-display"
               style={{
-                fontSize: "clamp(28px,3.6vw,44px)",
+                fontSize: "clamp(28px,3.4vw,42px)",
                 margin: "0 0 14px",
                 letterSpacing: "-0.025em",
                 fontWeight: 700,
@@ -261,7 +261,7 @@ export default function HomeScreen() {
                   </div>
                   <h3
                     className="font-display"
-                    style={{ fontSize: 22, margin: "0 0 10px", letterSpacing: "-0.015em", fontWeight: 700 }}
+                    style={{ fontSize: 20, margin: "0 0 10px", letterSpacing: "-0.015em", fontWeight: 700 }}
                   >
                     {card.title}
                   </h3>
@@ -308,7 +308,7 @@ export default function HomeScreen() {
               <h2
                 className="font-display"
                 style={{
-                  fontSize: "clamp(28px,3.6vw,42px)",
+                  fontSize: "clamp(28px,3.4vw,42px)",
                   margin: "0 0 10px",
                   letterSpacing: "-0.025em",
                   fontWeight: 700,
@@ -405,7 +405,7 @@ export default function HomeScreen() {
             </div>
             <h2
               className="font-display"
-              style={{ fontSize: "clamp(26px,3.2vw,40px)", margin: 0, letterSpacing: "-0.025em", fontWeight: 700 }}
+              style={{ fontSize: "clamp(28px,3.4vw,42px)", margin: 0, letterSpacing: "-0.025em", fontWeight: 700 }}
             >
               How we work
             </h2>
@@ -542,7 +542,7 @@ export default function HomeScreen() {
                 <div style={{ padding: 26, display: "flex", flexDirection: "column", gap: 14 }}>
                   <h3
                     className="font-display"
-                    style={{ fontSize: 22, margin: 0, letterSpacing: "-0.015em", fontWeight: 700 }}
+                    style={{ fontSize: 20, margin: 0, letterSpacing: "-0.015em", fontWeight: 700 }}
                   >
                     {p.title}
                   </h3>

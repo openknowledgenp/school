@@ -109,9 +109,9 @@ export default function TrainingScreen() {
           <div>
             <div
               style={{
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: 700,
-                letterSpacing: ".08em",
+                letterSpacing: ".1em",
                 textTransform: "uppercase",
                 color: "#38D8FC",
                 marginBottom: 12,
@@ -122,7 +122,7 @@ export default function TrainingScreen() {
             <h1
               className="font-display"
               style={{
-                fontSize: "clamp(34px,4.5vw,52px)",
+                fontSize: "clamp(36px,4.5vw,54px)",
                 margin: "0 0 20px",
                 letterSpacing: "-0.025em",
                 fontWeight: 800,
@@ -135,8 +135,8 @@ export default function TrainingScreen() {
             </h1>
             <p
               style={{
-                fontSize: 18,
-                lineHeight: 1.62,
+                fontSize: 17,
+                lineHeight: 1.65,
                 color: "#454953",
                 margin: "0 0 32px",
               }}
@@ -192,9 +192,9 @@ export default function TrainingScreen() {
           <div style={{ textAlign: "center", maxWidth: "40em", margin: "0 auto 40px" }}>
             <div
               style={{
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: 700,
-                letterSpacing: ".08em",
+                letterSpacing: ".1em",
                 textTransform: "uppercase",
                 color: "#717FDA",
                 marginBottom: 12,
@@ -205,7 +205,7 @@ export default function TrainingScreen() {
             <h2
               className="font-display"
               style={{
-                fontSize: "clamp(28px,3.6vw,40px)",
+                fontSize: "clamp(28px,3.4vw,42px)",
                 margin: 0,
                 letterSpacing: "-0.02em",
               }}
@@ -261,9 +261,9 @@ export default function TrainingScreen() {
           <div style={{ textAlign: "center", maxWidth: "38em", margin: "0 auto 40px" }}>
             <div
               style={{
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: 700,
-                letterSpacing: ".08em",
+                letterSpacing: ".1em",
                 textTransform: "uppercase",
                 color: "#00CFA3",
                 marginBottom: 12,
@@ -274,7 +274,7 @@ export default function TrainingScreen() {
             <h2
               className="font-display"
               style={{
-                fontSize: "clamp(28px,3.6vw,40px)",
+                fontSize: "clamp(28px,3.4vw,42px)",
                 margin: 0,
                 letterSpacing: "-0.02em",
               }}
@@ -309,7 +309,7 @@ export default function TrainingScreen() {
                 >
                   <Image src={a.icon} alt="" fill style={{ objectFit: "contain", padding: 12 }} />
                 </div>
-                <h4 className="font-display" style={{ margin: "0 0 10px", fontSize: 18 }}>
+                <h4 className="font-display" style={{ margin: "0 0 10px", fontSize: 17 }}>
                   {a.title}
                 </h4>
                 <p style={{ margin: 0, fontSize: 14, color: "#5A636B", lineHeight: 1.58 }}>
@@ -430,7 +430,7 @@ export default function TrainingScreen() {
               <h2
                 className="font-display"
                 style={{
-                  fontSize: "clamp(26px,3.2vw,38px)",
+                  fontSize: "clamp(28px,3.4vw,42px)",
                   margin: "0 0 16px",
                   letterSpacing: "-0.02em",
                 }}
