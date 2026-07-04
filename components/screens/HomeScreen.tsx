@@ -431,7 +431,7 @@ export default function HomeScreen() {
                 bg: "rgba(113,127,218,.12)",
                 icon: "/uploads/connect-community.png",
                 title: "Inclusive community",
-                desc: "We focus on people often left out of data and tech conversations — women, youth outside the Valley, persons with disabilities and underserved local governments.",
+                desc: "We focus on people often left out of data and tech conversations: women, youth outside the Valley, persons with disabilities and underserved local governments.",
               },
             ].map((v) => (
               <div key={v.title} style={{ ...CARD, borderRadius: 22, overflow: "hidden" }}>

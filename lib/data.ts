@@ -87,7 +87,7 @@ export const COURSES: Course[] = [
     tag: "Open Data",
     color: "#00CFA3",
     title: "Open Data Fundamentals",
-    desc: "A structured curriculum on open-data concepts, sources and reuse. Covers what open data is, where to find it in Nepal, how to assess quality and licensing, and how to put it to use — paired with a compiled learner manual for self-study or group sessions.",
+    desc: "A structured curriculum on open-data concepts, sources and reuse. Covers what open data is, where to find it in Nepal, how to assess quality and licensing, and how to put it to use, paired with a compiled learner manual for self-study or group sessions.",
     level: "Beginner",
     modules: "4 modules",
   },

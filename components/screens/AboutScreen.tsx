@@ -125,11 +125,11 @@ export default function AboutScreen() {
               margin: "0 0 40px",
             }}
           >
-            Our work spans three connected areas. We run literacy programmes —
+            Our work spans three connected areas. We run literacy programmes:
             courses, workshops, bootcamps, fellowships and hackdays in data,
-            digital and AI literacy. We publish open resources — handbooks,
+            digital and AI literacy. We publish open resources: handbooks,
             curricula, toolkits and datasets, increasingly in both Nepali and
-            English. And we maintain open infrastructure — public data platforms
+            English. And we maintain open infrastructure: public data platforms
             and tools that put real Nepali data within everyone&apos;s reach.
           </p>
           <div className="rg-3" style={{ gap: 20 }}>
@@ -280,7 +280,7 @@ export default function AboutScreen() {
       </section>
 
       {/* ── Part of a global network — teal tint ─────────────────── */}
-      <section style={{ background: "rgba(56,216,252,0.05)", padding: "80px 0" }}>
+      <section style={{ padding: "80px 0" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
           <div
             className="rg-2"
@@ -492,7 +492,7 @@ export default function AboutScreen() {
                 <option>Other</option>
               </select>
               <textarea
-                placeholder="Tell us how we can help — include any details about your team, location or timing."
+                placeholder="Tell us how we can help. Include any details about your team, location or timing."
                 rows={3}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}

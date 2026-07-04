@@ -84,7 +84,7 @@ export default function TrainingScreen() {
   });
 
   const handleSubmit = () => {
-    const subject = encodeURIComponent("Training request — OKN School website");
+    const subject = encodeURIComponent("Training request via OKN School website");
     const body = encodeURIComponent(
       `Name: ${form.name}\nOrganisation: ${form.org}\nEmail: ${form.email}\nType of training: ${form.type}\n\nDetails:\n${form.message}`
     );
