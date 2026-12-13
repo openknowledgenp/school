@@ -8,7 +8,7 @@ const PAGE_URL = `${SITE_URL}/about`;
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Open Knowledge Foundation Nepal is the Nepal chapter of the global Open Knowledge Network. Building data, digital and AI literacy since 2013. Over 2,000 people trained across 15 districts.",
+    "Open Knowledge Foundation Nepal is the Nepal chapter of the global Open Knowledge Network. Building data, digital and AI literacy since 2017. Over 2,000 people trained across 15 districts.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     url: PAGE_URL,

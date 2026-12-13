@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     absolute: "School of Data Nepal: Digital, Data and AI Literacy",
   },
   description:
-    "Open Knowledge Foundation Nepal builds practical data, digital and AI literacy skills through free courses, workshops and open resources. Training 2,000+ people across 15 districts of Nepal since 2013.",
+    "Open Knowledge Foundation Nepal builds practical data, digital and AI literacy skills through free courses, workshops and open resources. Training 2,000+ people across 15 districts of Nepal since 2017.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     url: SITE_URL,

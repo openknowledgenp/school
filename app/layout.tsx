@@ -1,21 +1,24 @@
 import type { Metadata } from "next";
-import { Jost, Gloock } from "next/font/google";
+import { Poppins, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 
-const jost = Jost({
+// Brand typography shared with oknp.org: Poppins for text and headings,
+// Space Mono for labels, figures and metadata (echoing OKFN's mono accents).
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-display",
+  style: ["normal", "italic"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const gloock = Gloock({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-serif",
+  weight: ["400", "700"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -85,7 +88,7 @@ const orgSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/assets/logo.png`,
   description:
-    "Open Knowledge Foundation Nepal is the Nepal chapter of the global Open Knowledge Network. Since 2013 we have trained 2,000+ people across 15 districts in data, digital and AI literacy.",
+    "Open Knowledge Foundation Nepal is the Nepal chapter of the global Open Knowledge Network. Since 2017 we have trained 2,000+ people across 15 districts in data, digital and AI literacy.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Kathmandu",
@@ -137,13 +140,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jost.variable} ${gloock.variable}`}
+      className={`${poppins.variable} ${spaceMono.variable}`}
     >
       <body>
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLd data={[orgSchema, websiteSchema]} />
-        <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+        <div className="site">
           <Header />
-          <main style={{ flex: 1 }}>{children}</main>
+          <main className="site-main">{children}</main>
           <Footer />
         </div>
       </body>

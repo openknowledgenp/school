@@ -1,9 +1,13 @@
 export type Page = "home" | "training" | "courses" | "resources" | "projects" | "about";
 
 export interface Course {
+  slug: string;
   tag: string;
   color: string;
   title: string;
+  /** One-line summary shown on course cards. */
+  summary: string;
+  /** Full description shown on the course page. */
   desc: string;
   level: string;
   modules: string;
@@ -52,73 +56,89 @@ export interface CohortRow {
   cohort: string;
 }
 
-// Colour palette
-// Cyan    #38D8FC  — digital literacy / primary CTA
-// Mint    #00CFA3  — data literacy / open data
-// Purple  #717FDA  — AI / gender literacy
-// Sky     #9AEEF7  — secondary timeline / project accents
+// Category accents (OKFN palette, always used as fills with ink text)
+// Cyan    #00D1FF  digital literacy
+// Lime    #E4FF36  data literacy / open data
+// Violet  #E077FF  AI / gender
+// Mint    #ADFFED  other / community
 
 export const COURSES: Course[] = [
   {
+    slug: "everyday-ai",
     tag: "AI",
-    color: "#717FDA",
+    color: "#E077FF",
     title: "Everyday AI",
+    summary: "A bilingual curriculum on what AI can and cannot do, prompting, AI safety and the STOP, CHECK, ASK verification routine.",
     desc: "A bilingual four-phase curriculum covering what AI can and cannot do, prompting, AI safety, and the STOP, CHECK, ASK verification routine. Includes a practical toolkit with a prompt bank, data-protection do's and don'ts, and a verification checklist for everyday tasks.",
     level: "Beginner",
     modules: "4 modules",
   },
   {
+    slug: "digital-security-online-safety",
     tag: "Digital",
-    color: "#38D8FC",
+    color: "#00D1FF",
     title: "Digital Security and Online Safety",
+    summary: "Practical habits to protect your accounts, devices and personal data online.",
     desc: "Practical habits to protect your accounts, devices and personal data online. Covers password hygiene, scam and phishing identification, safe use of eSewa and other Nepali fintech apps, online freedom of expression, privacy and data protection, and digital wellbeing.",
     level: "Beginner",
     modules: "3 modules",
   },
   {
+    slug: "data-digital-literacy-local-government",
     tag: "Data · Local Government",
-    color: "#717FDA",
+    color: "#E077FF",
     title: "Data and Digital Literacy for Local Government",
+    summary: "A bilingual curriculum for local-government officers on data management, digital tools and evidence-based decision-making.",
     desc: "A bilingual curriculum for local-government officers covering data management, digital tools and evidence-based decision-making. Includes training modules on the Integrated Data Management System (IDMS), data analysis, data usage and data stories.",
     level: "Beginner",
     modules: "Modular",
   },
   {
+    slug: "open-data-fundamentals",
     tag: "Open Data",
-    color: "#00CFA3",
+    color: "#E4FF36",
     title: "Open Data Fundamentals",
+    summary: "Open-data concepts, sources and reuse, with a learner manual for self-study or group sessions.",
     desc: "A structured curriculum on open-data concepts, sources and reuse. Covers what open data is, where to find it in Nepal, how to assess quality and licensing, and how to put it to use, paired with a compiled learner manual for self-study or group sessions.",
     level: "Beginner",
     modules: "4 modules",
   },
   {
+    slug: "data-visualization",
     tag: "Data Viz",
-    color: "#00CFA3",
+    color: "#E4FF36",
     title: "Data Visualization",
+    summary: "Turn raw spreadsheets into clear, honest visuals that people actually understand.",
     desc: "A chart can reveal the truth or hide it. This course turns raw spreadsheets into clear, honest visuals that people actually understand, whether for a report, a newsroom or a community meeting. Hands-on with different data visualization tools.",
     level: "Intermediate",
     modules: "5 modules",
   },
   {
+    slug: "data-for-journalism",
     tag: "Journalism · Data",
-    color: "#00CFA3",
+    color: "#E4FF36",
     title: "Data for Journalism",
+    summary: "Working with data for accountability reporting in Nepali newsrooms.",
     desc: "Working with data for accountability reporting in Nepali newsrooms. Covers data extraction with Tabula and OpenRefine, validation with the Open Data Editor, public-records requests under Nepal's Right to Information regime and visualization for print and broadcast.",
     level: "Intermediate",
     modules: "Modular",
   },
   {
+    slug: "gender-data-101",
     tag: "Gender · Data",
-    color: "#00CFA3",
+    color: "#E4FF36",
     title: "Gender Data 101",
+    summary: "Collecting, analysing and visualizing gender-disaggregated data, adapted for Nepal.",
     desc: "A four-module course covering fundamentals, collection and processing, analysis, and visualization and uptake of gender-disaggregated data. A Nepal-contextualised adaptation of the Ladysmith Gender Data 101 MOOC, built with Women Leaders in Technology and tested with women across Nepal.",
     level: "Intermediate",
     modules: "4 modules",
   },
   {
+    slug: "digital-literacy-tourism",
     tag: "Digital · Livelihoods",
-    color: "#38D8FC",
+    color: "#00D1FF",
     title: "Digital Literacy for Tourism Stakeholders",
+    summary: "A bilingual curriculum for homestay owners, tour guides and cultural groups in Bardiya.",
     desc: "A bilingual 12-module curriculum being built with The Asia Foundation's Digital Samriddhi project for homestay owners, tour guides and cultural groups in Bardiya. Includes Trainer Guides, Learner Workbooks, micro-videos and an offline-first kit for rural settings.",
     level: "Beginner",
     modules: "12 modules",
@@ -130,7 +150,7 @@ export const PROJECTS: Project[] = [
   {
     title: "AI Literacy: From Access to Agency",
     year: "2026",
-    color: "#717FDA",
+    color: "#E077FF",
     illustration: "/uploads/project-ai-literacy.jpg",
     desc: "Nepal's first formal AI-literacy pilot, run in Lalitpur with local government. We trained 15 community members and 5 ward officers to use AI for everyday tasks like drafting notices, translating and summarising, with a bilingual curriculum on prompting, safety and verification.",
     tags: ["AI", "Local Governance", "Training"],
@@ -138,7 +158,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Empowering Local Enterprises through Digital Roadmaps",
     year: "2026",
-    color: "#38D8FC",
+    color: "#00D1FF",
     illustration: "/uploads/project-digital-roadmaps.jpg",
     desc: "A two-day training plus on-site mentoring that brought micro-entrepreneurs in Dhangadhi online. All 8 mentored businesses created a Facebook page and a Google Maps listing, and two landed their first ever digital customer inquiries within weeks.",
     tags: ["Digital", "Livelihoods", "Local Enterprise"],
@@ -146,7 +166,7 @@ export const PROJECTS: Project[] = [
   {
     title: "PAHICHAN: Youth Data Champions",
     year: "2018",
-    color: "#9AEEF7",
+    color: "#ADFFED",
     illustration: "/uploads/connect-community.png",
     desc: "Three-day residential workshops for 126 youths across six districts, building skills in open data, visualization and mapping, with NPR 7,500 seed funding per group for local action plans on substance abuse, unemployment and gender discrimination.",
     tags: ["Youth", "Open Data", "Training"],
@@ -154,7 +174,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Data Hackdays Tulsipur and Birgunj",
     year: "2024",
-    color: "#00CFA3",
+    color: "#E4FF36",
     illustration: "/uploads/data.png",
     desc: "Community datathons with 61 participants (37 women) working with IDMS datasets on gender, health, education and environment, producing eight published data stories from teams across Dang and Parsa districts.",
     tags: ["Data", "Community", "Gender"],
@@ -164,7 +184,7 @@ export const PROJECTS: Project[] = [
 export const TIMELINE_YEARS: TimelineYear[] = [
   {
     year: "2017",
-    color: "#E8881A",
+    color: "#ADFFED",
     events: [
       {
         title: "Open Data Awareness Programme",
@@ -175,7 +195,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2018",
-    color: "#00CFA3",
+    color: "#E4FF36",
     events: [
       {
         title: "PAHICHAN: Youth Data Champions",
@@ -191,7 +211,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2019",
-    color: "#38D8FC",
+    color: "#00D1FF",
     events: [
       {
         title: "Data Expedition in Dang",
@@ -207,7 +227,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2020",
-    color: "#717FDA",
+    color: "#E077FF",
     events: [
       {
         title: "Data Expedition in Butwal",
@@ -218,7 +238,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2021",
-    color: "#00CFA3",
+    color: "#E4FF36",
     events: [
       {
         title: "Open Data Day Datathon in Tulsipur",
@@ -239,7 +259,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2022",
-    color: "#38D8FC",
+    color: "#00D1FF",
     events: [
       {
         title: "Gender Data 101 Bootcamp (Virtual)",
@@ -260,7 +280,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2023",
-    color: "#717FDA",
+    color: "#E077FF",
     events: [
       {
         title: "Gender Data 101 Bootcamp",
@@ -276,7 +296,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2024",
-    color: "#00CFA3",
+    color: "#E4FF36",
     events: [
       {
         title: "Women in Data Conference 2024",
@@ -297,7 +317,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2025",
-    color: "#38D8FC",
+    color: "#00D1FF",
     events: [
       {
         title: "PublicBodies Datathon",
@@ -328,7 +348,7 @@ export const TIMELINE_YEARS: TimelineYear[] = [
   },
   {
     year: "2026",
-    color: "#717FDA",
+    color: "#E077FF",
     events: [
       {
         title: "From Access to Agency: AI Literacy for Local Governance",
@@ -373,25 +393,25 @@ export const COHORTS: CohortRow[] = [
 ];
 
 export const ALL_RESOURCES: Resource[] = [
-  { type: "Guide", tc: "#00CFA3", title: "Open Data Handbook (Nepali)", topic: "Open Data", fmt: "PDF · 1.2 MB" },
-  { type: "Template", tc: "#38D8FC", title: "Chart Chooser Cheatsheet", topic: "Data Viz", fmt: "PDF · 320 KB" },
-  { type: "Template", tc: "#38D8FC", title: "Data Cleaning Checklist", topic: "Open Data", fmt: "PDF · 280 KB" },
-  { type: "Toolkit", tc: "#717FDA", title: "AI Literacy Training Pack", topic: "AI", fmt: "PPTX · 4.1 MB" },
-  { type: "Toolkit", tc: "#717FDA", title: "Misinformation & AI Reading List", topic: "AI", fmt: "PDF · 210 KB" },
-  { type: "Toolkit", tc: "#717FDA", title: "Digital Security Starter Kit", topic: "Digital", fmt: "ZIP · 6.8 MB" },
-  { type: "Guide", tc: "#00CFA3", title: "Account Safety Quick Guide", topic: "Digital", fmt: "PDF · 540 KB" },
-  { type: "Guide", tc: "#00CFA3", title: "Gender Data Sourcebook", topic: "Gender", fmt: "PDF · 2.3 MB" },
-  { type: "Template", tc: "#38D8FC", title: "Spreadsheet Formulas Reference", topic: "Data Viz", fmt: "XLSX · 90 KB" },
-  { type: "Dataset", tc: "#00CFA3", title: "Local Budget Dataset (sample)", topic: "Open Data", fmt: "CSV · 1.6 MB" },
+  { type: "Guide", tc: "#E4FF36", title: "Open Data Handbook (Nepali)", topic: "Open Data", fmt: "PDF · 1.2 MB" },
+  { type: "Template", tc: "#00D1FF", title: "Chart Chooser Cheatsheet", topic: "Data Viz", fmt: "PDF · 320 KB" },
+  { type: "Template", tc: "#00D1FF", title: "Data Cleaning Checklist", topic: "Open Data", fmt: "PDF · 280 KB" },
+  { type: "Toolkit", tc: "#E077FF", title: "AI Literacy Training Pack", topic: "AI", fmt: "PPTX · 4.1 MB" },
+  { type: "Toolkit", tc: "#E077FF", title: "Misinformation & AI Reading List", topic: "AI", fmt: "PDF · 210 KB" },
+  { type: "Toolkit", tc: "#E077FF", title: "Digital Security Starter Kit", topic: "Digital", fmt: "ZIP · 6.8 MB" },
+  { type: "Guide", tc: "#E4FF36", title: "Account Safety Quick Guide", topic: "Digital", fmt: "PDF · 540 KB" },
+  { type: "Guide", tc: "#E4FF36", title: "Gender Data Sourcebook", topic: "Gender", fmt: "PDF · 2.3 MB" },
+  { type: "Template", tc: "#00D1FF", title: "Spreadsheet Formulas Reference", topic: "Data Viz", fmt: "XLSX · 90 KB" },
+  { type: "Dataset", tc: "#E4FF36", title: "Local Budget Dataset (sample)", topic: "Open Data", fmt: "CSV · 1.6 MB" },
 ];
 
 export const RESOURCE_TOPICS = ["All", "Open Data", "Data Viz", "AI", "Digital", "Gender"];
 
 export const STATS: Stat[] = [
-  { num: "2,000+", label: "people trained", color: "#38D8FC" },
-  { num: "15", label: "districts reached", color: "#00CFA3" },
-  { num: "10+", label: "open resources published", color: "#38D8FC" },
-  { num: "6", label: "literacy courses", color: "#00CFA3" },
+  { num: "2,000+", label: "people trained", color: "#00D1FF" },
+  { num: "15", label: "districts reached", color: "#E4FF36" },
+  { num: "10+", label: "open resources published", color: "#00D1FF" },
+  { num: "6", label: "literacy courses", color: "#E4FF36" },
 ];
 
 export const PARTNERS = [

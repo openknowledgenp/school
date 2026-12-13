@@ -1,40 +1,55 @@
 "use client";
+import { useEffect, useState } from "react";
+import Reveal from "@/components/Reveal";
+import CourseCard from "@/components/CourseCard";
 import { COURSES } from "@/lib/data";
 
+const CATEGORIES = [
+  { id: "all", label: "All", color: "" },
+  { id: "digital", label: "Digital", color: "#00D1FF" },
+  { id: "data", label: "Data", color: "#E4FF36" },
+  { id: "ai", label: "AI", color: "#E077FF" },
+] as const;
+
+type CategoryId = (typeof CATEGORIES)[number]["id"];
+
+const categoryOf = (color: string): CategoryId =>
+  CATEGORIES.find((c) => c.color && c.color.toLowerCase() === color.toLowerCase())?.id ?? "all";
+
 export default function CoursesScreen() {
+  const [cat, setCat] = useState<CategoryId>("all");
+
+  // Allow deep links such as /courses#ai from the home page.
+  useEffect(() => {
+    const fromHash = () => {
+      const h = window.location.hash.replace("#", "");
+      if (CATEGORIES.some((c) => c.id === h)) setCat(h as CategoryId);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const choose = (id: CategoryId) => {
+    setCat(id);
+    history.replaceState(null, "", id === "all" ? window.location.pathname : `#${id}`);
+  };
+
+  const visible = cat === "all" ? COURSES : COURSES.filter((c) => categoryOf(c.color) === cat);
+  const count = (id: CategoryId) =>
+    id === "all" ? COURSES.length : COURSES.filter((c) => categoryOf(c.color) === id).length;
+
   return (
     <div className="animate-fade-up">
-
-      {/* ── Header — white ───────────────────────────────────────── */}
-      <section style={{ background: "#fff", padding: "68px 0 64px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
-          <div style={{ maxWidth: "52em" }}>
-            <div
-              style={{
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: ".1em",
-                textTransform: "uppercase",
-                color: "#717FDA",
-                marginBottom: 12,
-              }}
-            >
-              Courses
-            </div>
-            <h1
-              className="font-display"
-              style={{
-                fontSize: "clamp(36px,4.5vw,54px)",
-                margin: "0 0 18px",
-                letterSpacing: "-0.025em",
-                fontWeight: 800,
-                lineHeight: 1.08,
-              }}
-            >
-              Skills you can start using{" "}
-              <span style={{ color: "#717FDA" }}>right away</span>
+      {/* ── Header ───────────────────────────────────────────────── */}
+      <section className="section--hero">
+        <div className="wrap">
+          <div style={{ maxWidth: "50rem" }}>
+            <div className="eyebrow">Courses</div>
+            <h1 className="t-h1" style={{ marginBottom: 24 }}>
+              Skills you can start using right away
             </h1>
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: "#454953", margin: 0 }}>
+            <p className="t-lead" style={{ maxWidth: "40em" }}>
               Our courses are short, modular and built from real Nepali examples.
               They draw on a decade of training rooms in Kathmandu, Pokhara,
               Butwal, Tulsipur, Dang, Birgunj, Janakpurdham, Simta, Lekbeshi,
@@ -45,98 +60,33 @@ export default function CoursesScreen() {
         </div>
       </section>
 
-      {/* ── Course grid — gray ───────────────────────────────────── */}
-      <section style={{ padding: "56px 0 96px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 28px" }}>
-        <div
-          className="rg-3" style={{ gap: 22 }}
-        >
-        {COURSES.map((c) => (
-          <div
-            key={c.title}
-            style={{
-              background: "#fff",
-              border: "1px solid #E2E8EB",
-              borderRadius: 20,
-              overflow: "hidden",
-              display: "flex",
-              flexDirection: "column",
-              position: "relative",
-            }}
-          >
-            <div style={{ height: 8, background: c.status ? "#C3CBCE" : c.color }} />
-            <div
-              style={{
-                padding: 26,
-                display: "flex",
-                flexDirection: "column",
-                gap: 14,
-                flex: 1,
-              }}
-            >
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-                <span
-                  style={{
-                    background: c.status ? "#EDF2F4" : c.color,
-                    color: c.status ? "#828893" : "#0B1014",
-                    fontSize: 12,
-                    fontWeight: 700,
-                    padding: "5px 11px",
-                    borderRadius: 999,
-                  }}
-                >
-                  {c.tag}
-                </span>
-                {c.status && (
-                  <span
-                    style={{
-                      background: "#FFF3E0",
-                      color: "#B45309",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: "4px 9px",
-                      borderRadius: 999,
-                      letterSpacing: ".03em",
-                    }}
-                  >
-                    {c.status}
-                  </span>
-                )}
-              </div>
-              <h3
-                className="font-display"
-                style={{ fontSize: 21, margin: 0, letterSpacing: "-0.01em", color: c.status ? "#828893" : "#15161A" }}
-              >
-                {c.title}
-              </h3>
-              <p
-                style={{
-                  fontSize: 15,
-                  lineHeight: 1.58,
-                  color: "#5A636B",
-                  margin: 0,
-                  flex: 1,
-                }}
-              >
-                {c.desc}
-              </p>
-              <div
-                style={{
-                  paddingTop: 6,
-                  borderTop: "1px solid #E7EEF0",
-                }}
-              >
-                <span style={{ fontSize: 13, color: "#828893", fontWeight: 600 }}>
-                  {c.level} · {c.modules}
-                </span>
-              </div>
+      {/* ── Course grid ──────────────────────────────────────────── */}
+      <section className="section section--surface section--after-hero">
+        <div className="wrap">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 28 }}>
+            <div className="seg" role="group" aria-label="Filter courses by literacy">
+              {CATEGORIES.map((c) => (
+                <button key={c.id} aria-pressed={cat === c.id} onClick={() => choose(c.id)}>
+                  {c.color && <span className="chip__dot" style={{ background: c.color }} aria-hidden="true" />}
+                  {c.label}
+                  <span className="seg__count">{count(c.id)}</span>
+                </button>
+              ))}
             </div>
+            <span className="t-mono" style={{ color: "var(--subtle)" }} aria-live="polite">
+              Showing {visible.length} of {COURSES.length}
+            </span>
           </div>
-        ))}
-        </div>
+
+          <div className="rg-3" style={{ gap: 20 }}>
+            {visible.map((c, i) => (
+              <Reveal key={`${cat}-${c.slug}`} delay={(i % 3) * 70} style={{ display: "flex" }}>
+                <CourseCard course={c} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
-
     </div>
   );
 }
